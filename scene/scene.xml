@@ -1,0 +1,84 @@
+<scene version="2.1.0">
+
+<!-- Defaults, these can be set via the command line: -Darg=value -->
+
+	<default name="spp" value="4096"/>
+	<default name="resx" value="1920"/>
+	<default name="resy" value="1080"/>
+
+<!-- Camera and Rendering Parameters -->
+
+	<integrator type="path">
+		<integer name="max_depth" value="12"/>
+	</integrator>
+	<sensor type="perspective" id="camera">
+		<string name="fov_axis" value="x"/>
+		<float name="fov" value="39.597755"/>
+		<float name="principal_point_offset_x" value="0.000000"/>
+		<float name="principal_point_offset_y" value="-0.000000"/>
+		<float name="near_clip" value="0.100000"/>
+		<float name="far_clip" value="1000.000000"/>
+		<transform name="to_world">
+			<rotate x="1" angle="146.00000633954986"/>
+			<rotate y="1" angle="3.986380829781112e-06"/>
+			<rotate z="1" angle="-47.000003584623876"/>
+			<translate value="80.000000 80.000000 118.000000"/>
+		</transform>
+		<sampler type="independent">
+			<integer name="sample_count" value="$spp"/>
+		</sampler>
+		<film type="hdrfilm">
+			<integer name="width" value="$resx"/>
+			<integer name="height" value="$resy"/>
+		</film>
+	</sensor>
+
+<!-- Materials -->
+
+	<bsdf type="diffuse" id="mat-ceiling-mat">
+		<rgb value="0.800000 0.800000 0.800000" name="reflectance"/>
+	</bsdf>
+	<bsdf type="diffuse" id="mat-floor-mat">
+		<rgb value="0.800000 0.800000 0.800000" name="reflectance"/>
+	</bsdf>
+	<bsdf type="diffuse" id="mat-walls_inner-mat">
+		<rgb value="0.800000 0.800000 0.800000" name="reflectance"/>
+	</bsdf>
+	<bsdf type="diffuse" id="mat-walls_outer-mat">
+		<rgb value="0.800000 0.800000 0.800000" name="reflectance"/>
+	</bsdf>
+
+<!-- Emitters -->
+
+	<emitter type="point" id="emit-light0">
+		<point name="position" x="10.5600004196167" y="8.039999961853027" z="14.0"/>
+		<rgb value="318.309875 318.309875 318.309875" name="intensity"/>
+	</emitter>
+	<emitter type="point" id="emit-light1">
+		<point name="position" x="21.440000534057617" y="3.9600000381469727" z="14.0"/>
+		<rgb value="318.309875 318.309875 318.309875" name="intensity"/>
+	</emitter>
+
+<!-- Shapes -->
+
+	<shape type="ply" id="mesh-ceiling-mesh">
+		<string name="filename" value="meshes/ceiling.ply"/>
+		<boolean name="face_normals" value="true"/>
+		<ref id="mat-ceiling-mat" name="bsdf"/>
+	</shape>
+	<shape type="ply" id="mesh-floor-mesh">
+		<string name="filename" value="meshes/floor.ply"/>
+		<boolean name="face_normals" value="true"/>
+		<ref id="mat-floor-mat" name="bsdf"/>
+	</shape>
+	<shape type="ply" id="mesh-walls_inner-mesh">
+		<string name="filename" value="meshes/walls_inner.ply"/>
+		<boolean name="face_normals" value="true"/>
+		<ref id="mat-walls_inner-mat" name="bsdf"/>
+	</shape>
+	<shape type="ply" id="mesh-walls_outer-mesh">
+		<string name="filename" value="meshes/walls_outer.ply"/>
+		<boolean name="face_normals" value="true"/>
+		<ref id="mat-walls_outer-mat" name="bsdf"/>
+	</shape>
+</scene>
