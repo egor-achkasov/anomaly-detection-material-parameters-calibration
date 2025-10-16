@@ -12,7 +12,7 @@
 # - Trains the scene material parameters according to Algorithm 1 in the paper
 # - Saves the losses and the trainable parameters (omega) to files (losses.npy and omegas.npy)
 
-from load_data import load_measurements
+from measurements import load as measurements_load
 
 import numpy as np
 import sionna.rt as srt
@@ -233,6 +233,7 @@ if __name__ == "__main__":
     g_scene = srt.load_scene(
         os.path.join(
             os.path.dirname(__file__),
+            "..",
             "scene",
             "scene.xml")
     )
@@ -295,18 +296,17 @@ if __name__ == "__main__":
     print("Loading measurements...")
     data_dirpath = os.path.join(
         os.path.dirname(__file__),
-        "..", "data"
+        "..", "..", "data"
     )
-    g_cirs = load_measurements(data_dirpath, g_cfg_load_only_round)[0]
+    g_cirs = measurements_load(data_dirpath, g_cfg_load_only_round)
     g_bandwidth = g_cirs.shape[-2] * g_cfg_subcarrier_spacing  # W in the paper
-    g_cirs = g_cirs[0].reshape(
-        (g_cirs.shape[1],
-         g_cirs.shape[2],
-         g_cirs.shape[4],
-         g_cirs.shape[3] * g_cirs.shape[5],)
-    )  # Reshape to (num_aps, num_rfs, num_subcarriers, num_samples)
-    # Transpose to (num_samples, num_aps, num_rfs, num_subcarriers)
-    g_cirs = np.transpose(g_cirs, (3, 0, 1, 2))
+    g_cirs = g_cirs.transpose((2, 4, 0, 1, 3))
+    g_cirs = g_cirs.reshape((
+        g_cirs.shape[0] * g_cirs.shape[1],
+        g_cirs.shape[2],
+        g_cirs.shape[3],
+        g_cirs.shape[4]
+    ))  # Reshape to (num_seconds * 1000, num_aps, num_rfs, num_subcarriers)
 
     # Trace paths
     g_paths_buffers = []  # Initialize the paths buffers list
